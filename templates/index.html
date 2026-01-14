@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Platform Streaming Music</title>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1 class="title">Daftar lagu & Penyanyi </h1>
+    <div class="actions">
+        <a href="{{ url_for('add') }}"><button class="btn primary">+ Tambah Music Baru</button></a>
+    </div>
+    <br>
+    <div class="card-list">
+        {% for l in lagu %}
+        <div class="card">
+            <h3>{{ l.judullagu }}</h3>
+            <p>{{ l.tanggalrilis }}</p>
+            <div class="card-actions">
+                <a href="{{ url_for('edit', id=l.id) }}"><button class="btn">Edit</button></a>
+                <a href="{{ url_for('delete', id=l.id) }}"><button class="btn danger" onclick="return confirm('Yakin ingin menghapus data ini ?')">Hapus</button></a>
+            </div>
+        </div>
+        {% else %}
+        <p class="empty">Belum ada Lagu</p>
+        {% endfor %}
+        
+        {% for p in penyanyi %}
+        <div class="card">
+            <h3>{{ p.namapenyanyi }}</h3>
+            <p>{{ p.genremusik }}</p>
+            <div class="card-actions">
+                <a href="{{ url_for('edit', id=p.id) }}"><button class="btn">Edit</button></a>
+                <a href="{{ url_for('delete', id=p.id) }}"><button class="btn danger" onclick="return confirm('Yakin ingin menghapus data ini ?')">Hapus</button></a>
+            </div>
+        </div>
+        {% else %}
+        <p class="empty">Belum ada Penyanyi</p>
+        {% endfor %}
+    </div>
+    
+    
+</div>
+</body>
+</html>
